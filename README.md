@@ -13,7 +13,7 @@ Blood (0.0.26) and compiled to freestanding `wasm32-unknown-unknown` WebAssembly
 entirely in the browser tab: no API calls, no telemetry, no host imports.
 
 ```
-index.html            single-page site (hero, work index, playground, focus, about, footer)
+index.html            single-page site (hero, selected work, playground, about + toolkit + contact, footer)
 styles.css            light editorial design system + responsive + reduced-motion support
 app.js                wasm bridge, GuardRail UI, hero specimen cycle, page interactions
 assets/guard.wasm     Blood-compiled GuardRail engine (58,667 bytes, 0 imports)

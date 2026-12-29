@@ -63,9 +63,6 @@
     { bit: 19, label: "High directive density", cat: "shape" },
   ];
 
-  // Priority order for the compact tags shown in the hero specimen.
-  const HERO_TAG_PRIORITY = [0, 2, 1, 3, 4, 5, 6, 15, 10, 11, 12, 14, 16, 7, 8, 9, 17, 18, 19];
-
   const flagOn = (flags, bit) => ((flags >> BigInt(bit)) & 1n) === 1n;
 
   function verdictFor(risk) {
@@ -474,26 +471,11 @@
   /* Hero specimen — live, wasm-scored sample cycle                         */
   /* ---------------------------------------------------------------------- */
 
-  function heroTags(flags) {
-    const tags = [];
-    for (const bit of HERO_TAG_PRIORITY) {
-      if (!flagOn(flags, bit)) continue;
-      const sig = SIGNALS.find((s) => s.bit === bit);
-      if (sig) tags.push(sig);
-      if (tags.length === 3) break;
-    }
-    return tags;
-  }
-
   function renderHeroItem(cycleEl, item, index, total) {
     const frag = document.createDocumentFragment();
 
     frag.appendChild(el("div", "ce-label", "Sample " + pad2(index + 1) + "/" + pad2(total) + " — " + VERDICT_LABEL[item.kind]));
     frag.appendChild(el("p", "ce-prompt", "\u201C" + item.text + "\u201D"));
-
-    const tagsEl = el("div", "ce-tags");
-    for (const sig of item.tags) tagsEl.appendChild(el("span", "tag tag-" + sig.cat, sig.label));
-    frag.appendChild(tagsEl);
 
     const verdictRow = el("div", "ce-verdict");
     verdictRow.appendChild(el("span", "ce-word vb-" + item.kind, VERDICT_LABEL[item.kind]));
@@ -523,7 +505,6 @@
           text: sample.text,
           risk: res.risk,
           kind: verdictFor(res.risk),
-          tags: heroTags(res.flags),
         });
       } catch (err) {
         console.warn("[guardrail] hero sample skipped:", err);
