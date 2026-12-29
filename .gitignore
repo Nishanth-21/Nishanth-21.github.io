@@ -1,0 +1,13 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Edges / tooling
+*.swp
+*~
+.vscode/
+.idea/
+
+# Blood build output (the committed artifact is assets/guard.wasm)
+blood/target/
