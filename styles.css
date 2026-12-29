@@ -251,12 +251,12 @@ em {
 }
 
 h1 {
-  font-size: clamp(2.85rem, 6.9vw, 5.8rem);
+  font-size: clamp(2.55rem, 5.5vw, 4.75rem);
   font-weight: 500;
-  line-height: 0.97;
-  letter-spacing: -0.042em;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
   color: var(--ink);
-  max-width: 13ch;
+  max-width: 20ch;
 }
 h1 em {
   display: inline-block;
@@ -275,7 +275,7 @@ h1 em {
   grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
   gap: clamp(32px, 5.5vw, 80px);
   align-items: start;
-  margin-top: clamp(34px, 4.4vw, 54px);
+  margin-top: clamp(30px, 3.8vw, 46px);
 }
 
 .hero-copy .lede {
@@ -289,7 +289,7 @@ h1 em {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 24px;
+  gap: 12px 22px;
   margin-top: clamp(24px, 2.6vw, 32px);
 }
 
@@ -349,6 +349,16 @@ h1 em {
   color: var(--ink-3);
   border-color: var(--line-strong);
   cursor: not-allowed;
+}
+
+.btn-line {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.btn-line:hover {
+  border-color: var(--ink);
+  background: var(--surface);
 }
 
 .btn-quiet {
@@ -477,7 +487,7 @@ h1 em {
    -------------------------------------------------------------------------- */
 
 .section {
-  padding: clamp(68px, 8vw, 116px) 0;
+  padding: clamp(58px, 6vw, 92px) 0;
   border-top: 1px solid var(--line);
 }
 
@@ -633,6 +643,30 @@ h2 em {
   max-width: 70ch;
 }
 
+.project-points {
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+  max-width: 70ch;
+}
+.project-points li {
+  position: relative;
+  padding-left: 17px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.project-points li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 0.78em;
+  width: 7px;
+  height: 1px;
+  background: var(--ink-3);
+}
+
 .project-tags {
   display: flex;
   flex-wrap: wrap;
@@ -650,6 +684,13 @@ h2 em {
   margin: 0 0.55rem;
   color: var(--line-strong);
 }
+
+.projects-more {
+  margin-top: 22px;
+  font-size: 0.92rem;
+  color: var(--ink-2);
+}
+.projects-more .inline-link span { font-size: 0.85em; }
 
 /* --------------------------------------------------------------------------
    Playground
@@ -1105,7 +1146,7 @@ kbd {
 }
 
 /* --------------------------------------------------------------------------
-   About, toolkit & contact
+   About
    -------------------------------------------------------------------------- */
 
 .about-grid {
@@ -1115,80 +1156,110 @@ kbd {
   align-items: start;
 }
 
+.about-lead {
+  font-size: clamp(1.22rem, 1.75vw, 1.46rem);
+  line-height: 1.52;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  max-width: 50ch;
+}
+
 .about-side {
-  display: flex;
-  flex-direction: column;
-  gap: 38px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ink);
   min-width: 0;
 }
-
-.toolkit {
-  padding-top: 20px;
-  border-top: 1px solid var(--ink);
+.about-side .aside-label {
+  margin-bottom: 12px;
+  color: var(--accent-ink);
 }
-.toolkit > .aside-label { margin-bottom: 6px; }
-.tool-list > div {
-  padding: 12px 0;
+.about-note {
+  font-size: 0.98rem;
+  line-height: 1.66;
+  color: var(--ink-2);
+  max-width: 42ch;
+}
+
+/* --------------------------------------------------------------------------
+   Skills & education
+   -------------------------------------------------------------------------- */
+
+.skill-list,
+.edu-list {
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.skill-row,
+.edu-row {
+  display: grid;
+  grid-template-columns: minmax(160px, 3fr) minmax(0, 9fr);
+  gap: clamp(10px, 3vw, 44px);
+  padding: 21px 0 23px;
   border-bottom: 1px solid var(--line);
 }
-.tool-list dt {
-  margin-bottom: 3px;
-  font-size: 0.7rem;
+
+.skill-row dt {
+  padding-top: 3px;
+  font-size: 0.74rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
-  color: var(--ink-3);
-}
-.tool-list dd {
-  font-size: 0.93rem;
   line-height: 1.55;
-  color: var(--ink);
-}
-
-.about-copy .section-label {
-  padding-top: 0;
-  margin-bottom: 22px;
-}
-.about-copy h2 { margin-bottom: 28px; }
-.about-copy p {
-  font-size: 1.01rem;
-  line-height: 1.7;
   color: var(--ink-2);
-  max-width: 64ch;
 }
-.about-copy p + p { margin-top: 17px; }
-.about-copy .about-lead {
-  font-size: clamp(1.14rem, 1.5vw, 1.28rem);
-  line-height: 1.55;
-  letter-spacing: -0.008em;
+.skill-row dd {
+  font-size: 1.01rem;
+  line-height: 1.62;
   color: var(--ink);
-  max-width: 56ch;
-}
-.about-copy p em {
-  font-size: 1.18em;
-  line-height: 0.9;
-  color: var(--ink);
+  max-width: 72ch;
 }
 
-.contact {
-  padding-top: 20px;
-  border-top: 1px solid var(--ink);
+.edu-row { align-items: baseline; }
+.edu-years {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
-.contact > .aside-label { margin-bottom: 14px; color: var(--accent-ink); }
-.contact-title {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(1.75rem, 2.4vw, 2.12rem);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+.edu-degree {
+  font-size: clamp(1.25rem, 1.9vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.022em;
   color: var(--ink);
-  margin-bottom: 12px;
 }
+.edu-school {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* --------------------------------------------------------------------------
+   Contact
+   -------------------------------------------------------------------------- */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 5.5vw, 80px);
+  align-items: start;
+}
+.contact-copy .section-label {
+  padding-top: 0;
+  margin-bottom: 20px;
+}
+.contact-copy h2 { max-width: 15ch; }
+
 .contact-text {
   margin-bottom: 22px;
-  font-size: 0.95rem;
+  font-size: clamp(1.02rem, 1.3vw, 1.12rem);
   line-height: 1.62;
   color: var(--ink-2);
+  max-width: 54ch;
 }
 
 .contact-list {
@@ -1368,9 +1439,14 @@ kbd {
 
   .about-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 44px;
+    gap: 34px;
   }
   .about-side { max-width: 620px; }
+
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
 }
 
 @media (max-width: 860px) {
@@ -1390,6 +1466,7 @@ kbd {
   :root { --header-h: 62px; }
 
   .nav-links { display: none; }
+  h1 br { display: none; }
 
   .project {
     grid-template-columns: minmax(0, 1fr);
@@ -1409,10 +1486,18 @@ kbd {
     grid-template-columns: minmax(0, 1fr);
     gap: 30px;
   }
+
+  .skill-row,
+  .edu-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+    padding: 18px 0 20px;
+  }
+  .skill-row dt { padding-top: 0; }
 }
 
 @media (max-width: 560px) {
-  .section { padding: 62px 0; }
+  .section { padding: 54px 0; }
 
   h1 { letter-spacing: -0.038em; }
 

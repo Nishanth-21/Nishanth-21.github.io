@@ -29,6 +29,14 @@
   }
 
   /* ---------------------------------------------------------------------- */
+  /* Site links                                                             */
+  /* ---------------------------------------------------------------------- */
+
+  // LinkedIn profile URL — placeholder until the real profile is shared.
+  // Swap this single line and every [data-linkedin] link on the page updates.
+  const LINKEDIN_URL = "https://www.linkedin.com/in/CHANGE-ME";
+
+  /* ---------------------------------------------------------------------- */
   /* Engine constants — mirrored from blood/main.blood                       */
   /* ---------------------------------------------------------------------- */
 
@@ -615,6 +623,9 @@
         reveals.forEach((node) => io.observe(node));
       }
     }
+
+    // LinkedIn links share one URL constant.
+    for (const link of $$("[data-linkedin]")) link.href = LINKEDIN_URL;
 
     // Copy email.
     const copyBtn = $("#copy-email");

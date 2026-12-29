@@ -2,26 +2,30 @@
 
 **Live site:** https://nishanth-21.github.io/
 
-A hand-built static portfolio for **Nishanth**, focused on LLM security, retrieval-augmented
-generation and agentic workflows. The visual direction is a light editorial index: warm paper
+A hand-built static portfolio for **Nishanth**, an AI engineer building secure, real-time LLM
+and RAG applications — agentic workflows, prompt-injection defenses and voice/video AI systems
+in Python, LangGraph and FastAPI. The visual direction is a light editorial index: warm paper
 ground, near-black ink, hairline rules, generous whitespace, one restrained vermilion accent,
 and big Space Grotesk display type punctuated by Instrument Serif italics. No frameworks, no
 decorative canvas, no gradients — spacing and type do the work.
 
-The centrepiece is the **GuardRail Playground** — a real prompt-injection scanner written in
-Blood (0.0.26) and compiled to freestanding `wasm32-unknown-unknown` WebAssembly. It runs
-entirely in the browser tab: no API calls, no telemetry, no host imports.
+The page reads in six numbered sections: **01 About → 02 Featured projects → 03 Live playground
+→ 04 Technical skills → 05 Education → 06 Contact**, with the **GuardRail Playground** as the
+proof piece: a real prompt-injection scanner written in Blood (0.0.26) and compiled to
+freestanding `wasm32-unknown-unknown` WebAssembly. It runs entirely in the browser tab: no API
+calls, no telemetry, no host imports.
 
 ```
-index.html            single-page site (hero, selected work, playground, about + toolkit + contact, footer)
-styles.css            light editorial design system + responsive + reduced-motion support
-app.js                wasm bridge, GuardRail UI, hero specimen cycle, page interactions
-assets/guard.wasm     Blood-compiled GuardRail engine (58,667 bytes, 0 imports)
-assets/og.jpg         1200×630 social preview card (paper, ink, live specimen)
-assets/favicon.svg    minimal serif "N" mark on paper
-assets/fonts/         self-hosted Space Grotesk (variable) + Instrument Serif roman/italic
-blood/main.blood      GuardRail engine source + 15 tests
-blood/package.blood   Blood package manifest
+index.html               single-page site (hero, about, work, playground, skills, education, contact, footer)
+styles.css               light editorial design system + responsive + reduced-motion support
+app.js                   wasm bridge, GuardRail UI, hero specimen cycle, page interactions, link constants
+assets/guard.wasm        Blood-compiled GuardRail engine (58,667 bytes, 0 imports)
+assets/Nishanth-Resume.pdf  one-page A4 resume typeset from the same content
+assets/og.jpg            1200×630 social preview card (paper, ink, live specimen)
+assets/favicon.svg       minimal serif "N" mark on paper
+assets/fonts/            self-hosted Space Grotesk (variable) + Instrument Serif roman/italic
+blood/main.blood         GuardRail engine source + 15 tests
+blood/package.blood      Blood package manifest
 scripts/verify-wasm.mjs  Node harness: exports, imports, samples, differential + fuzz checks
 ```
 
@@ -129,6 +133,20 @@ $env:BLOOD_CC  = "C:\path\to\bin\clang.exe"
 $env:BLOOD_WASM_LD = "C:\path\to\bin\wasm-ld.exe"
 ```
 
+## Editing content
+
+- **LinkedIn URL (placeholder for now).** Every LinkedIn link on the page — hero actions,
+  contact list and footer — carries a `data-linkedin` attribute and is pointed at
+  `LINKEDIN_URL` in `app.js`. Swap that one constant (currently
+  `https://www.linkedin.com/in/CHANGE-ME`) and reload; no HTML edits are needed.
+- **Resume.** `assets/Nishanth-Resume.pdf` is a one-page A4 PDF typeset from the same copy as
+  the page (Space Grotesk + Instrument Serif, same paper/ink palette). Replace the file to
+  update it; the hero "Download resume" button links to it with a `download` attribute. The
+  PDF does not yet print LinkedIn.
+- **Everything else** (hero copy, the three featured projects, skills, education, contact)
+  lives directly in `index.html`. The "AI Interviewer Studio" card links to the GitHub profile
+  until that project gets a dedicated public repository.
+
 ## Frontend notes
 
 - No frameworks, no build step, no external requests at runtime. Fonts, wasm, CSS and JS are all
@@ -173,14 +191,20 @@ No custom build workflow is needed — what is committed is exactly what is serv
 
 ## Content sources
 
-Project entries and descriptions are drawn from public repositories on
-[github.com/Nishanth-21](https://github.com/Nishanth-21):
+Content follows the brief supplied for the site (hero headline/subheadline, about, three
+featured projects, skills table, education and contact). Project entries and descriptions are
+drawn from work on [github.com/Nishanth-21](https://github.com/Nishanth-21):
 
-- [Shield-Rag](https://github.com/Nishanth-21/Shield-Rag) — 3-layer pre-LLM defense for RAG
-- [chat_bot](https://github.com/Nishanth-21/chat_bot) — GuardBot, a two-detector guarded chatbot
-- [RAG](https://github.com/Nishanth-21/RAG) — prompt-injection-guarded RAG with per-chunk scanners
-- [Ensemble](https://github.com/Nishanth-21/Ensemble) — three-layer cascade ensemble detector
-- [quiz-game](https://github.com/Nishanth-21/quiz-game) — QuizArena, Spring Boot + WebSocket quiz
+- **AI Interviewer Studio** — real-time AI interview web app (FastAPI, Beyond Presence avatars,
+  Groq / OpenAI / OpenRouter / Ollama routing). No dedicated public repo yet, so the card links
+  to the GitHub profile.
+- [chat_bot](https://github.com/Nishanth-21/chat_bot) — GuardBot, a prompt-injection-guarded assistant
+- [Shield-Rag](https://github.com/Nishanth-21/Shield-Rag) — hardened retrieval-augmented generation
+
+Other public repositories ([RAG](https://github.com/Nishanth-21/RAG),
+[Ensemble](https://github.com/Nishanth-21/Ensemble),
+[quiz-game](https://github.com/Nishanth-21/quiz-game)) are linked from the "More repositories"
+line under the work index.
 
 Contact: **adamf210@gmail.com** · [github.com/Nishanth-21](https://github.com/Nishanth-21)
 
